@@ -1,0 +1,59 @@
+{
+    "results": {
+        "tool": {
+            "name": "pytest",
+            "version": "8.4.1"
+        },
+        "summary": {
+            "tests": 4,
+            "passed": 3,
+            "failed": 1,
+            "skipped": 0,
+            "pending": 0,
+            "other": 0,
+            "start": 1784212375.8071125,
+            "stop": 1784212375.819375
+        },
+        "tests": [
+            {
+                "name": "test_outputs.py::test_report_has_exactly_three_keys",
+                "status": "passed",
+                "duration": 0.00019208411686122417,
+                "start": 1784212375.815128,
+                "stop": 1784212375.8154244,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::test_total_requests",
+                "status": "failed",
+                "raw_status": "call_failed",
+                "duration": 0.00030958186835050583,
+                "start": 1784212375.8154886,
+                "stop": 1784212375.8188555,
+                "retries": 0,
+                "file_path": "test_outputs.py",
+                "trace": "def test_total_requests():\n        \"\"\"Criterion: total_requests \u2014 integer count of requests.\"\"\"\n        data = json.loads(REPORT.read_text())\n        expected = _expected()[\"total_requests\"]\n        assert isinstance(data[\"total_requests\"], int), \"total_requests must be an integer\"\n>       assert data[\"total_requests\"] == expected, (\n            f\"total_requests: got {data['total_requests']}, expected {expected}\"\n        )\nE       AssertionError: total_requests: got 105, expected 6\nE       assert 105 == 6\n\n/tests/test_outputs.py:42: AssertionError",
+                "message": "The test failed in the call phase due to an assertion error"
+            },
+            {
+                "name": "test_outputs.py::test_unique_ips",
+                "status": "passed",
+                "duration": 0.00012345705181360245,
+                "start": 1784212375.818917,
+                "stop": 1784212375.8190897,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::test_top_path",
+                "status": "passed",
+                "duration": 0.00011908297892659903,
+                "start": 1784212375.8191385,
+                "stop": 1784212375.8193,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            }
+        ]
+    }
+}

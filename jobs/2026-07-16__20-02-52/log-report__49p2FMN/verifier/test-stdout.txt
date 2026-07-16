@@ -1,0 +1,30 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.12, pytest-8.4.1, pluggy-1.6.0
+rootdir: /tests
+plugins: json-ctrf-0.3.5
+collected 4 items
+
+../tests/test_outputs.py .F..                                            [100%]
+
+=================================== FAILURES ===================================
+_____________________________ test_total_requests ______________________________
+
+    def test_total_requests():
+        """Criterion: total_requests — integer count of requests."""
+        data = json.loads(REPORT.read_text())
+        expected = _expected()["total_requests"]
+        assert isinstance(data["total_requests"], int), "total_requests must be an integer"
+>       assert data["total_requests"] == expected, (
+            f"total_requests: got {data['total_requests']}, expected {expected}"
+        )
+E       AssertionError: total_requests: got 105, expected 6
+E       assert 105 == 6
+
+/tests/test_outputs.py:42: AssertionError
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED ../tests/test_outputs.py::test_report_has_exactly_three_keys
+PASSED ../tests/test_outputs.py::test_unique_ips
+PASSED ../tests/test_outputs.py::test_top_path
+FAILED ../tests/test_outputs.py::test_total_requests - AssertionError: total_...
+========================= 1 failed, 3 passed in 0.01s ==========================
